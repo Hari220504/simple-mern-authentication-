@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Register</h2>
+
+        <input type="text" id="name" placeholder="Name">
+        <input type="email" id="email" placeholder="Email">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="register()">Register</button>
+
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        async function register() {
+            const res = await fetch('/api/users/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: name.value,
+                    email: email.value,
+                    password: password.value
+                })
+            });
+
+            const data = await res.json();
+            document.getElementById('msg').innerText = data.message;
+
+            if (res.ok) {
+                setTimeout(() => window.location.href = 'login.html', 1000);
+            }
+        }
+    </script>
+
+</body>
+</html>
